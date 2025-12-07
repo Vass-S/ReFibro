@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReFibro Therapeutics - AI-Designed Mini-Proteins for Heart Regeneration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1a3a52;
+            --primary-green: #2ecc71;
+            --dark-gray: #2c3e50;
+            --light-gray: #ecf0f1;
+            --accent-yellow: #f9d56e;
+            --accent-orange: #f39c12;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--text-light);
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--primary-blue);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-green);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0d1f2d 100%);
+            color: var(--text-light);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(46, 204, 113, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-green);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: var(--text-dark);
+        }
+
+        .btn-primary:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-light);
+            color: var(--primary-blue);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+            border-radius: 2px;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: linear-gradient(to right, rgba(26, 58, 82, 0.05), rgba(46, 204, 113, 0.05));
+        }
+
+        .problem-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .problem-text h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .problem-text ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .problem-text li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .problem-text li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .problem-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-green);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .problem-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Challenge Section */
+        .challenge {
+            background: white;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .challenge-card {
+            background: white;
+            padding: 2rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .challenge-card:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 8px 24px rgba(46, 204, 113, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .challenge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .challenge-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .challenge-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(to right, rgba(26, 58, 82, 0.05), rgba(46, 204, 113, 0.05));
+        }
+
+        .solution-intro {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .solution-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Team Section */
+        .team {
+            background: white;
+        }
+
+        .team-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            border-color: var(--primary-green);
+            box-shadow: 0 8px 24px rgba(46, 204, 113, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .team-member-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .team-member .title {
+            color: var(--primary-green);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-member p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue), #0d1f2d);
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .cta-section h2 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .cta-section h2::after {
+            background: var(--primary-green);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-email {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--primary-green);
+            color: var(--primary-blue);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-email:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Re<span>Fibro</span></div>
+        <ul>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#challenge">Challenge</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Re<span>Fibro</span> Therapeutics</h1>
+            <p>AI-Designed Mini-Proteins for Heart Regeneration</p>
+            <p style="font-size: 1rem; opacity: 0.85;">Transforming Complex Undruggable Proteins into Novel Regenerative Therapy</p>
+            <div class="cta-buttons">
+                <a href="#solution" class="btn btn-primary">Learn More</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem" id="problem">
+        <h2>The Problem: Myocardial Infarction</h2>
+        <div class="problem-content">
+            <div class="problem-text">
+                <h3>Millions Suffer From Permanent Heart Damage</h3>
+                <p>Heart attacks leave millions with irreversible cardiac damage and chronic heart failure. Current therapies restore blood flow but fail to regenerate damaged tissue, leaving patients with permanent scar tissue and reduced heart function.</p>
+                <ul>
+                    <li>3 million MI cases annually in India alone</li>
+                    <li>1 in 3 older patients die within a year after MI</li>
+                    <li>1 in 4 develop heart failure within months</li>
+                    <li>8+ million living with chronic heart failure</li>
+                </ul>
+            </div>
+            <div class="problem-stats">
+                <div class="stat-box">
+                    <div class="stat-number">$150B</div>
+                    <div class="stat-label">Market Opportunity</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">15%</div>
+                    <div class="stat-label">Develop Heart Failure in 30 Days</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">3M+</div>
+                    <div class="stat-label">MI Cases Per Year (India)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">Irreversible</div>
+                    <div class="stat-label">Cardiac Tissue Loss</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Section -->
+    <section class="challenge" id="challenge">
+        <h2>The Challenge: Undruggable Proteins</h2>
+        <p style="font-size: 1.1rem; color: #555; margin-bottom: 2rem;">The protein that can regenerate heart tissue is too complex to develop as a drug using traditional approaches.</p>
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <div class="challenge-icon">📏</div>
+                <h3>Massive Size</h3>
+                <p>The full-length protein (~200 kDa) is too large to manufacture at scale and penetrate dense scar tissue in the heart.</p>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-icon">🧬</div>
+                <h3>Complex Glycosylation</h3>
+                <p>Extensive post-translational modifications create batch-to-batch variability, immunogenicity concerns, and manufacturing complexity.</p>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-icon">⚠️</div>
+                <h3>Off-Target Effects</h3>
+                <p>Certain protein domains bind unintended targets, causing unwanted neurological side effects that limit clinical development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solution">
+        <h2>Our Solution: Rational Design + AI</h2>
+        <p class="solution-intro">ReFibro uses rational design principles combined with AI optimization to convert undruggable proteins into practical therapeutics. By identifying and engineering only the essential functional domains, we create smaller, simpler, safer molecules.</p>
+        
+        <div class="solution-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Identify</h3>
+                <p>Identify key functional domains responsible for regeneration</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Design</h3>
+                <p>Rationally design mini-proteins using literature-validated biology</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Optimize</h3>
+                <p>Use AI to iteratively improve potency and manufacturability</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Validate</h3>
+                <p>Preclinical validation in animal models and human cells</p>
+            </div>
+        </div>
+
+        <div style="background: rgba(46, 204, 113, 0.1); padding: 2rem; border-radius: 8px; margin-top: 2rem; border-left: 4px solid var(--primary-green);">
+            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Key Results</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: var(--primary-green);">4x</div>
+                    <p style="color: #555;">Size Reduction (50kDa vs 200kDa)</p>
+                </div>
+                <div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: var(--primary-green);">110x</div>
+                    <p style="color: #555;">Lower Manufacturing Cost</p>
+                </div>
+                <div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: var(--primary-green);">No</div>
+                    <p style="color: #555;">Neurological Side Effects</p>
+                </div>
+                <div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: var(--primary-green);">✓</div>
+                    <p style="color: #555;">Room Temperature Stable</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <h2>World-Class Leadership</h2>
+        <div class="team-intro">
+            <p>ReFibro is led by experienced drug developers and biotech entrepreneurs with deep expertise in fibrosis, regenerative medicine, and AI-driven drug discovery.</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-member-avatar">VS</div>
+                <h3>Vass Sriram, PhD</h3>
+                <div class="title">Founder & CEO</div>
+                <p>15+ years in translational drug development focused on fibrosis and regenerative medicine. Co-founded multiple biotech startups, raised multimillion-dollar seed funding, and led IND-enabling programs while building cross-functional R&D teams.</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-member-avatar">JP</div>
+                <h3>Prof. Jai Prakash</h3>
+                <div class="title">Scientific Advisory Board</div>
+                <p>Leading expert in peptide engineering and targeted biologics at University of Twente. Specializes in designing therapeutics to modulate fibrotic stroma in oncology. Multiple published patents on drug delivery and efficacy improvement.</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-member-avatar">FA</div>
+                <h3>Dr. Faizzan Ahmad, PhD</h3>
+                <div class="title">Scientific Advisory Board</div>
+                <p>Oxford-trained stem cell biologist and CEO of Cure8 Ventures. Former Director of Investments at Cambrian. Led high-impact deals: Vita Bio ($49M), Vita Therapeutics ($72M), Telos Biotech ($6.5M). Strong board-level biotech leadership.</p>
+            </div>
+            
+            <div class="team-member">
+                <div class="team-member-avatar">TA</div>
+                <h3>Tauhid Ali, PhD</h3>
+                <div class="title">Scientific Advisory Board</div>
+                <p>Seasoned biotech executive with deep expertise in venture creation and corporate strategy. Founding CEO of Oak Hill Ventures, EVP at Cambrian Biopharma, VP at Takeda (launched TAKcelerator™). Extensive biotech leadership experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Join Us in Transforming Cardiac Regeneration</h2>
+        <p>Help us unlock the heart's innate regenerative capacity and restore hope to millions of MI survivors.</p>
+        <a href="mailto:vass.sriram@gmail.com" class="cta-email">Get in Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 ReFibro Therapeutics. All rights reserved. | Transforming complex undruggable proteins into novel regenerative therapy.</p>
+    </footer>
+</body>
+</html>
